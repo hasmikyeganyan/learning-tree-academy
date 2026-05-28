@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #FAF8F0;
+  --color-foreground: #2C4A1E;
+
+  --color-cream: #FAF8F0;
+  --color-cream-dark: #F0EDE0;
+  --color-forest: #2C4A1E;
+  --color-forest-light: #3D6629;
+  --color-forest-muted: #4A6A35;
+
+  --color-sage: #7AA869;
+  --color-sage-light: #C4D9B5;
+  --color-sage-pale: #EEF5E8;
+  --color-sage-dark: #5A8048;
+
+  --color-sky: #93C5E0;
+  --color-sky-light: #C8E6F5;
+  --color-sky-pale: #E8F4FC;
+  --color-sky-dark: #5AA8D0;
+
+  --color-yellow: #F9DF7B;
+  --color-yellow-light: #FEF5C0;
+  --color-yellow-dark: #E8C840;
+
+  --color-coral: #F08070;
+  --color-coral-light: #FAC4B9;
+  --color-coral-pale: #FDE8E4;
+  --color-coral-dark: #D4604E;
+
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-baloo);
+}
+
+:root {
+  --background: #FAF8F0;
+  --foreground: #2C4A1E;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Keyframes ── */
+
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-8deg) translateY(0px); }
+  50% { transform: rotate(8deg) translateY(-10px); }
+}
+
+@keyframes leaf-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-14px) rotate(6deg); }
+  66% { transform: translateY(-6px) rotate(-4deg); }
+}
+
+@keyframes leaf-drift {
+  0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+  25% { transform: translateY(-8px) translateX(5px) rotate(5deg); }
+  75% { transform: translateY(-16px) translateX(-5px) rotate(-5deg); }
+}
+
+@keyframes blob-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.06) rotate(3deg); }
+}
+
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-leaf-sway    { animation: leaf-sway 4s ease-in-out infinite; will-change: transform; }
+.animate-leaf-float   { animation: leaf-float 5s ease-in-out infinite; will-change: transform; }
+.animate-leaf-drift   { animation: leaf-drift 7s ease-in-out infinite; will-change: transform; }
+.animate-blob-pulse   { animation: blob-pulse 6s ease-in-out infinite; will-change: transform; }
+.animate-bounce-gentle { animation: gentle-bounce 2.5s ease-in-out infinite; will-change: transform; }
+.animate-spin-slow    { animation: spin-slow 25s linear infinite; will-change: transform; }
+.animate-shimmer      { animation: shimmer 3s ease-in-out infinite; will-change: opacity; }
+
+/* ── Gradients & backgrounds ── */
+
+.hero-gradient {
+  background: linear-gradient(145deg, #EEF5E8 0%, #FAF8F0 45%, #E8F4FC 100%);
+}
+
+.sage-gradient {
+  background: linear-gradient(135deg, #EEF5E8 0%, #FAF8F0 100%);
+}
+
+.sky-gradient {
+  background: linear-gradient(135deg, #E8F4FC 0%, #FAF8F0 100%);
+}
+
+.forest-gradient {
+  background: linear-gradient(135deg, #2C4A1E 0%, #3D6629 100%);
+}
+
+/* ── Cards ── */
+
+.card-lift {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(44, 74, 30, 0.14);
+}
+
+/* ── Gallery ── */
+
+.gallery-item { overflow: hidden; border-radius: 1.25rem; }
+.gallery-item img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.gallery-item:hover img { transform: scale(1.1); }
+
+/* ── Scrollbar ── */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FAF8F0; }
+::-webkit-scrollbar-thumb { background: #7AA869; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5A8048; }
+
+/* ── Section divider wave ── */
+
+.wave-divider svg {
+  display: block;
+  width: 100%;
+}
